@@ -1,0 +1,134 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import Print from "../components/Print.astro";
+import Doodle from "../components/Doodle.astro";
+import EventRow from "../components/EventRow.astro";
+import events from "../data/events.json";
+import { photos } from "../data/photos";
+import {
+  nextMeetup,
+  upcomingMeetups,
+  cancelledNotice,
+  series,
+} from "../data/site";
+const notice = cancelledNotice();
+const featured = events.filter((e) => e.evidence === "photo");
+const heroDate = new Intl.DateTimeFormat("en-AU", {
+  timeZone: "Australia/Perth",
+  weekday: "long",
+  day: "numeric",
+  month: "short",
+})
+  .format(new Date(nextMeetup.start))
+  .split(" ");
+---
+
+<Layout>
+  <section class="home-hero wrap">
+    <div class="hero-copy">
+      <div class="hero-date" data-upcoming data-event-end={nextMeetup.end}>
+        <Doodle text="next meetup" class="hero-note" />
+        <h1>
+          <a href="/events/">
+            <time
+              datetime={nextMeetup.start}
+              data-meetup-date
+              data-date-format="hero"
+            >
+              {heroDate[0]}
+              <br />
+              {heroDate.slice(1).join(" ")}.
+            </time>
+          </a>
+        </h1>
+      </div>
+      <p class="cancelled-notice" data-cancelled-notice hidden={!notice}>
+        {notice}
+      </p>
+      <p class="hero-description">
+        <span data-upcoming>
+          <span data-meetup-title>{nextMeetup.title}</span>,{" "}
+          <span data-meetup-time>{nextMeetup.time}</span> @{" "}
+          <span data-meetup-venue>{nextMeetup.venue}</span> Busselton.{" "}
+        </span>
+        Free tech meetups for anyone in the South West who likes building,
+        tinkering or just talking tech.
+      </p>
+      <p class="muted">
+        Not a programmer but interested in AI, VR, hardware, software or just
+        tech in general? All welcome!
+      </p>
+      <a class="button" href="/join/">
+        Join us
+      </a>
+    </div>
+    <div class="print-stack" aria-label="Photographs from past meetups">
+      <Print photo={photos.november} class="stack-july" eager />
+      <Print photo={photos.october} class="stack-january" eager />
+      <Print photo={photos.september} class="stack-rocky" eager />
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap night-strip">
+      <div>
+        <h2>
+          Two ways
+          <br />
+          to meet
+        </h2>
+        <p class="muted">Come to one, or both.</p>
+      </div>
+      <ul class="night-steps two-up">
+        <li>
+          <span class="step-number">Tue</span>
+          <h3>{series.mastermind.name}</h3>
+          <p>
+            Evenings at {series.mastermind.venue}. Show what you're working on,
+            bring a problem, and report back next month.
+          </p>
+          <a class="accent-link" href="/what-to-expect/#mastermind">
+            How it runs →
+          </a>
+        </li>
+        <li>
+          <span class="step-number">Sat</span>
+          <h3>{series.social.name}</h3>
+          <p>
+            Afternoons at {series.social.venue}. Grab a drink, find someone
+            interesting and talk about what you're building or breaking.
+          </p>
+          <a class="accent-link" href="/what-to-expect/#social">
+            More about it →
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap section-pad">
+      <div class="section-heading">
+        <h2>Upcoming and past meetups</h2>
+        <a class="accent-link" href="/photos/">
+          All photos →
+        </a>
+      </div>
+      {featured[0] && <EventRow event={featured[0]} simple />}
+      <div data-upcoming>
+        {upcomingMeetups.map((event, meetupIndex) => (
+          <EventRow
+            event={event}
+            meetupIndex={meetupIndex}
+            upcoming
+            simple
+          />
+        ))}
+      </div>
+      {featured.slice(1).map((event) => (
+        <EventRow event={event} simple />
+      ))}
+      <a class="all-events-link" href="/events/">
+        See all meetups →
+      </a>
+    </div>
+  </section>
+</Layout>

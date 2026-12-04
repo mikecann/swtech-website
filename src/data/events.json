@@ -1,0 +1,265 @@
+[
+  {
+    "date": "2026-11-14",
+    "title": "November Social",
+    "venue": "Rocky Ridge",
+    "evidence": "calendar",
+    "series": "social"
+  },
+  {
+    "date": "2026-11-10",
+    "title": "November Mastermind",
+    "venue": "Kyst Boardroom",
+    "evidence": "photo",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-10-13",
+    "title": "October Mastermind",
+    "venue": "Kyst Boardroom",
+    "evidence": "photo",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-10-03",
+    "title": "October Social",
+    "venue": "Rocky Ridge",
+    "evidence": "calendar",
+    "series": "social",
+    "rsvp": "https://luma.com/3absw6a7"
+  },
+  {
+    "date": "2026-09-15",
+    "title": "September Mastermind",
+    "venue": "Kyst Boardroom",
+    "evidence": "photo",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-08-15",
+    "title": "August Social",
+    "venue": "Rocky Ridge",
+    "evidence": "calendar",
+    "series": "social",
+    "rsvp": "https://luma.com/1okhmb4z"
+  },
+  {
+    "date": "2026-08-11",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-07-14",
+    "title": "July Mastermind",
+    "venue": "Kyst Boardroom",
+    "evidence": "photo",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-06-27",
+    "title": "June Social",
+    "venue": "Rocky Ridge",
+    "evidence": "calendar",
+    "series": "social",
+    "rsvp": "https://luma.com/ls5rp73r"
+  },
+  {
+    "date": "2026-06-09",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-05-12",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-05-09",
+    "title": "Southwest Tech kick-off",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "social",
+    "rsvp": "https://luma.com/a5tunjsx"
+  },
+  {
+    "date": "2026-04-14",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-03-10",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-02-10",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2026-01-20",
+    "title": "January Mastermind",
+    "venue": "Kyst Boardroom",
+    "evidence": "photo",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-12-09",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-11-11",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-10-14",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-09-09",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-07-08",
+    "title": "Meetup at Rocky Ridge",
+    "venue": "Rocky Ridge",
+    "evidence": "photo",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-06-10",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-05-14",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-04-08",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-03-11",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-02-11",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2025-01-14",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-12-10",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-11-12",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-10-08",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-09-10",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-08-13",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-07-09",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-06-11",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-05-14",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-04-09",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  },
+  {
+    "date": "2024-03-12",
+    "title": "South West Devs meetup",
+    "venue": null,
+    "evidence": "calendar",
+    "series": "mastermind"
+  }
+]

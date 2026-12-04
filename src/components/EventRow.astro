@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import { dateLabel, joinHref, type Series } from "../data/site";
+import { photoForDate } from "../data/photos";
+interface Props {
+  event: {
+    date: string;
+    title: string;
+    venue?: string | null;
+    series?: Series;
+    time?: string;
+    rsvp?: string;
+    cancelled?: boolean;
+  };
+  upcoming?: boolean;
+  meetupIndex?: number;
+  simple?: boolean;
+  href?: string;
+}
+const {
+  event,
+  upcoming = false,
+  meetupIndex = 0,
+  simple = false,
+  href: hrefOverride,
+} = Astro.props;
+const photo = photoForDate(event.date);
+const href = upcoming
+  ? joinHref({ series: event.series || "mastermind", rsvp: event.rsvp })
+  : hrefOverride || `/events/${event.date}/`;
+const place = event.venue ? `${event.venue}, Busselton` : "Busselton";
+const cancelled = upcoming && !!event.cancelled;
+---
+
+<article
+  class:list={[
+    "event-row",
+    { "with-photo": !!photo, upcoming, simple, cancelled },
+  ]}
+  data-meetup-index={upcoming ? meetupIndex : undefined}
+>
+  {!simple &&
+    (photo ? (
+      <a
+        class="event-thumbnail"
+        href={href}
+        aria-label={`View ${event.title}, ${dateLabel(event.date)}`}
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={344}
+          height={252}
+          fit="cover"
+          format="webp"
+          loading="lazy"
+        />
+      </a>
+    ) : (
+      <span class:list={["no-photo", { "future-photo": upcoming }]}>
+        {upcoming ? "No photo yet" : "No photos"}
+      </span>
+    ))}
+  <time
+    datetime={event.date}
+    data-meetup-date={upcoming ? "" : undefined}
+    data-date-format={upcoming ? "long" : undefined}
+    class:list={{ "circled-date": upcoming && simple }}
+  >
+    {dateLabel(event.date)}
+  </time>
+  <div class="event-name">
+    <a href={href} data-meetup-title={upcoming ? "" : undefined}>
+      {event.title}
+    </a>
+    {!simple && (
+      <p data-meetup-place={upcoming ? "long" : undefined}>
+        {upcoming ? `${place}. ${event.time}.` : place}
+      </p>
+    )}
+  </div>
+  {simple && (
+    <span class="event-place" data-meetup-place={upcoming ? "" : undefined}>
+      {place}
+    </span>
+  )}
+  <a
+    class:list={["event-action", { button: upcoming && !simple }]}
+    href={href}
+    data-meetup-action={
+      upcoming ? (simple ? "Coming up" : "Sign up") : undefined
+    }
+  >
+    <span data-meetup-action-text>
+      {cancelled
+        ? "Cancelled"
+        : upcoming
+          ? simple
+            ? "Coming up"
+            : "Sign up"
+          : simple
+            ? "Photos"
+            : "Event details →"}
+    </span>
+    <span class="sr-only" data-meetup-label={upcoming ? "" : undefined}>
+      : {dateLabel(event.date)}
+    </span>
+  </a>
+</article>

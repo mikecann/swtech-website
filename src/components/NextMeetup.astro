@@ -1,0 +1,33 @@
+---
+import { nextMeetup, dateLabel, joinHref } from "../data/site";
+const { compact = false } = Astro.props;
+---
+
+<div data-upcoming data-event-end={nextMeetup.end}>
+  {compact ? (
+    <h3>
+      Next one:{" "}
+      <span data-meetup-date data-date-format="long-weekday">
+        {dateLabel(nextMeetup.date, true)}
+      </span>
+    </h3>
+  ) : (
+    <h2 data-meetup-title>{nextMeetup.title}</h2>
+  )}
+  <p>
+    {compact && (
+      <>
+        <span data-meetup-title>{nextMeetup.title}</span>
+        <br />
+      </>
+    )}
+    <span data-meetup-time>{nextMeetup.time}</span>
+    <br />
+    <span data-meetup-place>{nextMeetup.venue}, Busselton</span>
+    <br />
+    Free to come along.
+  </p>
+  <a class="button" href={joinHref(nextMeetup)} data-meetup-href>
+    Come along
+  </a>
+</div>

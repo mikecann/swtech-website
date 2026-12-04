@@ -1,0 +1,157 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import Print from "../components/Print.astro";
+import { photos } from "../data/photos";
+import { site } from "../data/site";
+const steps = [
+  [
+    "The host recaps last month",
+    "A quick look back at what people were working on and the questions they left with.",
+  ],
+  [
+    "Everyone shows something",
+    "A short show and tell of what you have been working on. Slides or a website if you like, but talking it through is fine.",
+  ],
+  [
+    "Bring a question or a problem",
+    "Something you are stuck on. The group talks it through with you.",
+  ],
+  [
+    "Follow up next month",
+    "The host notes each topic and question, and next month you tell us how it went. That is the accountability part, and it is why the format works.",
+  ],
+];
+const questions = [
+  [
+    "Do I have to be a programmer?",
+    "No. Anyone with an interest in tech is welcome, whatever you do with it.",
+  ],
+  [
+    "Does it cost anything?",
+    "No. It is free, and there is no expectation that you buy food or a drink at the venue.",
+  ],
+  [
+    "What should I bring?",
+    "Something you have been working on to show, and something you are stuck on to ask about. Slides or a laptop are optional.",
+  ],
+  [
+    "Where and when?",
+    "Masterminds are at Kyst Boardroom in Busselton on the second Tuesday of the month, 5:30 to 8pm AWST. Saturday Socials are at Rocky Ridge in Busselton, usually from 2pm. Every date is on the Events page.",
+  ],
+  [
+    "How do I join?",
+    "For a Mastermind, contact Mike before your first one. For a Saturday Social, RSVP on Luma.",
+  ],
+  [
+    "Can I bring my kids?",
+    "Saturday Socials are 18+, as they're at a licensed venue.",
+  ],
+];
+---
+
+<Layout title="What to expect">
+  <header class="page-title wrap">
+    <h1>What to expect</h1>
+    <p class="intro">
+      Southwest Tech is a group for anyone in Busselton and the South West with
+      an interest in tech. Developers, yes, but also anyone who builds, tinkers,
+      or just likes talking about how things work. We meet to share ideas, help
+      each other grow, and feel a bit more connected down here. It started as
+      two groups, South West Devs and Southwest Tech, that merged at the end of
+      2026.
+    </p>
+  </header>
+  <section class="border-section">
+    <div class="wrap section-pad format-grid" id="mastermind">
+      <div>
+        <h2>
+          How a Mastermind
+          <br />
+          night runs
+        </h2>
+        <p class="muted">
+          Once a month, 5:30 to 8pm at Kyst Boardroom. The host keeps things
+          moving so everyone gets a turn.
+        </p>
+        <Print photo={photos.venue} class="venue-print" />
+      </div>
+      <ol class="format-steps">
+        {steps.map(([title, text], i) => (
+          <li>
+            <span class="step-number">{i + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap section-pad two-column">
+      <div>
+        <h2>Your first Mastermind</h2>
+        <p>
+          For a Mastermind, contact Mike before you come so we know to expect
+          you. It is free, and nobody expects you to buy food or a drink. Bring
+          something you have been working on and something you are stuck on,
+          and you will slot straight into the format.
+        </p>
+        <a class="button" href="/join/">
+          Contact Mike to come along
+        </a>
+        <aside class="note-card">
+          <span>Bring along:</span>
+          <br />
+          something you’ve been working on
+          <br />
+          something you’re stuck on
+        </aside>
+      </div>
+      <div>
+        <h2 id="social">Saturday Social</h2>
+        <p>
+          The relaxed one. A Saturday afternoon each month at Rocky Ridge in
+          Busselton. Show up, grab a drink, find someone interesting to talk to.
+          No agenda, no slides. Arrive when you like, leave when you like. RSVP
+          on Luma so we can book enough tables. 18+, as it's a licensed venue.
+        </p>
+        <a class="accent-link" href={site.luma}>
+          RSVP on Luma →
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap section-pad">
+      <h2>Common questions</h2>
+      <dl class="faq">
+        {questions.map(([q, a], i) => (
+          <div>
+            <dt class:list={{ squiggle: i === 0 }}>{q}</dt>
+            <dd>
+              {a}
+              {i === 3 && (
+                <>
+                  {" "}
+                  <a class="accent-link" href="/events/">
+                    See events →
+                  </a>
+                </>
+              )}
+              {i === 4 && (
+                <>
+                  {" "}
+                  <a class="accent-link" href="/join/">
+                    Get in touch →
+                  </a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</Layout>

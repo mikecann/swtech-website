@@ -1,0 +1,54 @@
+---
+import Layout from "../../layouts/SiteLayout.astro";
+import Print from "../../components/Print.astro";
+import { photos } from "../../data/photos";
+
+// Keep this dated page stable when the next meetup changes.
+---
+
+<Layout
+  title="September Mastermind · 15 September 2026"
+  description="Photos from the September Mastermind on 15 September 2026 at Kyst Busselton."
+>
+  <header class="page-title wrap">
+    <a class="back-link" href="/events/">
+      ← All events
+    </a>
+    <h1>September Mastermind</h1>
+    <p class="intro">
+      Tuesday 15 September 2026
+      <br />
+      5:30 to 7:30pm AWST · Kyst Boardroom, Busselton
+    </p>
+  </header>
+  <section class="wrap event-large-photo">
+    <Print
+      photo={photos.september}
+      caption="September Mastermind · 15 September 2026"
+      eager
+    />
+  </section>
+  <section class="wrap extra-photo">
+    <Print photo={photos.septemberHardware} />
+  </section>
+  <section class="border-section">
+    <div class="wrap section-pad detail-grid">
+      <div>
+        <h2>Show, tell, figure it out together.</h2>
+        <p>
+          Bring something you’re working on and a question or problem for the
+          group. We’ll share ideas, help each other out, and catch up on how
+          things went next month.
+        </p>
+        <p>
+          It’s free, and anyone with an interest in tech is welcome. You don’t
+          have to be a programmer or prepare a presentation.
+        </p>
+        <p>This event date has passed. See what’s coming up next.</p>
+        <a class="button" href="/events/">
+          View events
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

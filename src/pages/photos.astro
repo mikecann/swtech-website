@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import Print from "../components/Print.astro";
+import Doodle from "../components/Doodle.astro";
+import { photos } from "../data/photos";
+---
+
+<Layout title="Photos">
+  <header class="page-title wrap split-title">
+    <h1>Photos</h1>
+    <p>
+      Pictures from our meetups, when we remember to take one. Newest first.
+    </p>
+  </header>
+  <section class="border-section">
+    <div class="wrap gallery-row gallery-january">
+      <div class="gallery-meta">
+        <Print photo={photos.novemberWide} />
+        <h2>10 November 2026</h2>
+        <h3>November Mastermind</h3>
+        <p class="muted">Kyst Boardroom, Busselton</p>
+        <a class="accent-link" href="/events/2026-11-10/">
+          Event details →
+        </a>
+      </div>
+      <Print photo={photos.november} caption="" eager />
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap gallery-row">
+      <Print photo={photos.october} caption="" />
+      <div class="gallery-meta">
+        <h2>13 October 2026</h2>
+        <h3>October Mastermind</h3>
+        <p class="muted">Kyst Boardroom, Busselton</p>
+        <a class="accent-link" href="/events/2026-10-13/">
+          Event details →
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap gallery-row gallery-january">
+      <div class="gallery-meta">
+        <Print photo={photos.septemberHardware} />
+        <h2>15 September 2026</h2>
+        <h3>September Mastermind</h3>
+        <p class="muted">Kyst Boardroom, Busselton</p>
+        <a class="accent-link" href="/events/2026-09-15/">
+          Event details →
+        </a>
+      </div>
+      <Print photo={photos.september} caption="" eager />
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap gallery-row">
+      <Print photo={photos.july} caption="" eager />
+      <div class="gallery-meta">
+        <h2>14 July 2026</h2>
+        <h3>July Mastermind</h3>
+        <p class="muted">Kyst Boardroom, Busselton</p>
+        <a class="accent-link" href="/events/2026-07-14/">
+          Event details →
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap gallery-row gallery-january">
+      <div class="gallery-meta">
+        <Print photo={photos.januarySelfie} />
+        <h2>20 January 2026</h2>
+        <h3>January Mastermind</h3>
+        <p class="muted">Kyst Boardroom, Busselton</p>
+        <a class="accent-link" href="/events/2026-01-20/">
+          Event details →
+        </a>
+      </div>
+      <Print photo={photos.january} caption="" />
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap gallery-row">
+      <Print photo={photos.rocky} caption="" />
+      <div class="gallery-meta rocky-meta">
+        <Doodle text="where we used to meet" />
+        <h2>8 July 2025</h2>
+        <h3>Meetup at Rocky Ridge</h3>
+        <p class="muted">Rocky Ridge, Busselton</p>
+        <a class="accent-link" href="/events/2025-07-08/">
+          Event details →
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,94 @@
+---
+import Layout from "../../layouts/SiteLayout.astro";
+import EventRow from "../../components/EventRow.astro";
+import events from "../../data/events.json";
+import {
+  nextMeetup,
+  upcomingMeetups,
+  dateLabel,
+  cancelledNotice,
+  joinHref,
+  series,
+  site,
+} from "../../data/site";
+const notice = cancelledNotice();
+const eventDate = dateLabel(nextMeetup.date, true).split(" ");
+---
+
+<Layout title="Events">
+  <header class="page-title wrap split-title">
+    <h1>Events</h1>
+    <p>
+      A {series.mastermind.name} on Tuesday evenings and a {series.social.name}
+      on Saturday afternoons, each once a month.
+    </p>
+  </header>
+  <section class="border-section" data-upcoming data-event-end={nextMeetup.end}>
+    <div class="wrap next-event section-pad">
+      <div>
+        <span class="hand-note">next up</span>
+        <h2 class="event-date">
+          <time datetime={nextMeetup.start}>
+            <span data-meetup-date data-date-format="event">
+              {eventDate[0]}
+              <br />
+              {eventDate.slice(1).join(" ")}
+            </span>
+          </time>
+        </h2>
+        <p class="lead">
+          <span data-meetup-time>{nextMeetup.time}</span>
+          <br />
+          <span data-meetup-place>{nextMeetup.venue}, Busselton</span>
+        </p>
+        <p class="cancelled-notice" data-cancelled-notice hidden={!notice}>
+          {notice}
+        </p>
+      </div>
+      <div class="event-intro">
+        <h2 data-meetup-title>{nextMeetup.title}</h2>
+        <p>
+          Free to attend. Masterminds are small, so contact Mike before your
+          first one. For Saturday Socials, RSVP on Luma so we can book enough
+          tables.
+        </p>
+        <div class="actions">
+          <a class="button" href={joinHref(nextMeetup)} data-meetup-href>
+            Join us
+          </a>
+          <a class="accent-link" href="/meetup.ics" download>
+            Add to calendar
+          </a>
+          <a class="accent-link" href={site.luma}>
+            Saturday dates on Luma →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="border-section">
+    <div class="wrap section-pad">
+      <div class="section-heading">
+        <h2>Upcoming and past meetups</h2>
+        <a class="accent-link" href="/photos/">
+          All photos →
+        </a>
+      </div>
+      {events[0] && <EventRow event={events[0]} />}
+      <div data-upcoming>
+        {upcomingMeetups.map((event, meetupIndex) => (
+          <EventRow
+            event={event}
+            meetupIndex={meetupIndex}
+            upcoming
+          />
+        ))}
+      </div>
+      <div class="event-archive">
+        {events.slice(1).map((event) => (
+          <EventRow event={event} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

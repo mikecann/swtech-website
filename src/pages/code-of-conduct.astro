@@ -1,0 +1,93 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import { site } from "../data/site";
+
+// Keiran's "No Dicks" policy, carried over from the original Southwest Tech site.
+const rules = {
+  do: [
+    [
+      "Be welcoming",
+      "All skill levels, backgrounds, and ages are welcome. Nobody should feel like they do not belong here.",
+    ],
+    [
+      "Be curious, not condescending",
+      "Ask questions freely. Share knowledge generously. There is no such thing as a dumb question.",
+    ],
+    [
+      "Disagree respectfully",
+      "Healthy debate is great. Personal attacks are not. Challenge ideas, not people.",
+    ],
+    [
+      "Drink if you like, but it's not the point",
+      "Our events are often held at venues that serve alcohol. Have a drink if that's your thing, but this is a social and tech meetup, not a drinking club. If alcohol isn't for you, that's completely fine too. Nobody will make it a thing.",
+    ],
+  ],
+  dont: [
+    [
+      "Do not be a dick",
+      "Harassment, exclusion, belittling, or making anyone feel unwelcome will not be tolerated. Does not matter who you are or what you know.",
+    ],
+    [
+      "No selling",
+      "This is a social event, not a sales opportunity. We're not here to sell you anything, and we ask that you extend the same courtesy. Sharing what you work on is great. Pitching to the room is not.",
+    ],
+    [
+      "No gatekeeping",
+      "This is not a test. Tech is for everyone, not just people who have been doing it the longest.",
+    ],
+  ],
+};
+---
+
+<Layout
+  title="Code of conduct"
+  description="How we show up for each other at Southwest Tech."
+>
+  <header class="page-title wrap">
+    <h1>Code of conduct</h1>
+  </header>
+  <div class="border-section">
+    <div class="wrap section-pad conduct-layout">
+      <nav aria-label="On this page">
+        <a href="#ask">What we ask of everyone</a>
+        <a href="#wont-tolerate">What we won’t tolerate</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <article class="prose">
+        <p>
+          Southwest Tech is built on a simple idea: technology is for everyone,
+          and everyone deserves to feel welcome at our meetups.
+        </p>
+        <p>
+          We call it the <strong>“No Dicks” policy</strong>. It’s not a long
+          legal document. It’s just a shared understanding of how we treat each
+          other.
+        </p>
+        <h2 id="ask">What we ask of everyone</h2>
+        {rules.do.map(([title, text]) => (
+          <>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </>
+        ))}
+        <h2 id="wont-tolerate">What we won’t tolerate</h2>
+        {rules.dont.map(([title, text]) => (
+          <>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </>
+        ))}
+        <h2 id="questions">Questions</h2>
+        <p>
+          If you have a question about any of this, or something at a meetup
+          did not sit right with you, email{" "}
+          <a href={`mailto:${site.groupEmail}`}>{site.groupEmail}</a> or contact
+          Mike.
+        </p>
+        <a class="button" href="/join/">
+          Get in touch
+        </a>
+      </article>
+    </div>
+  </div>
+</Layout>

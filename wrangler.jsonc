@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "swtech",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "swtech.au", "custom_domain": true },
+    { "pattern": "www.swtech.au", "custom_domain": true },
+  ],
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

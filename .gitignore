@@ -1,0 +1,15 @@
+work/
+.DS_Store
+node_modules/
+.env*
+!.env.example
+dist/
+.next/
+
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+playwright-report/
+test-results/

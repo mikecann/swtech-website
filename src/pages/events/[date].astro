@@ -1,0 +1,102 @@
+---
+import Layout from "../../layouts/SiteLayout.astro";
+import Print from "../../components/Print.astro";
+import NextMeetup from "../../components/NextMeetup.astro";
+import events from "../../data/events.json";
+import { photoForDate, photos } from "../../data/photos";
+import { dateLabel, series } from "../../data/site";
+export function getStaticPaths() {
+  return events
+    .filter((event) => event.date !== "2026-09-15")
+    .map((event) => ({
+      params: { date: event.date },
+      props: { event },
+    }));
+}
+const { event } = Astro.props;
+const photo = photoForDate(event.date);
+---
+
+<Layout title={`${event.title}, ${dateLabel(event.date)}`}>
+  <header class="page-title wrap">
+    <a class="back-link" href="/events/">
+      ← All events
+    </a>
+    <h1>{event.title}</h1>
+    <p class="intro">
+      {dateLabel(event.date, true)}
+      {event.venue ? `, ${event.venue}` : ""}, Busselton
+    </p>
+  </header>
+  {photo && (
+    <section class="wrap event-large-photo">
+      <Print
+        photo={photo}
+        caption={`${event.title}${event.venue ? ` at ${event.venue}` : ""} · ${dateLabel(event.date)}`}
+        eager
+      />
+    </section>
+  )}
+  {event.date === "2026-01-20" && (
+    <section class="wrap extra-photo">
+      <Print photo={photos.januarySelfie} />
+    </section>
+  )}
+  {event.date === "2026-11-10" && (
+    <section class="wrap extra-photo">
+      <Print photo={photos.novemberWide} />
+    </section>
+  )}
+  <section class="border-section">
+    <div class="wrap section-pad detail-grid">
+      <div>
+        <h2>About this meetup</h2>
+        {event.series === "social" ? (
+          <p>
+            A Saturday afternoon {series.social.name}
+            {event.venue ? ` at ${event.venue}` : ""} in Busselton. No agenda,
+            no slides: show up, find a seat and talk about what you're
+            building, breaking or thinking about.
+            {event.rsvp && (
+              <>
+                {" "}
+                <a class="accent-link" href={event.rsvp}>
+                  Event on Luma →
+                </a>
+              </>
+            )}
+          </p>
+        ) : event.venue === "Kyst Boardroom" ? (
+          <p>
+            Our regular monthly Mastermind at Kyst Boardroom in Busselton. Our
+            usual format: the host recaps last time, everyone gives a short show
+            and tell of what they have been working on, each person brings a
+            question or a problem for the group to talk through, and the host
+            notes the topics to follow up on next month.
+          </p>
+        ) : event.venue === "Rocky Ridge" ? (
+          <p>
+            A South West Devs meetup at Rocky Ridge in Busselton, back when
+            the Mastermind met there.
+          </p>
+        ) : (
+          <p>
+            This date is in our meetup calendar archive. We don’t have photos or
+            a write-up for this one.
+          </p>
+        )}
+        <div class="actions">
+          <a class="accent-link" href="/photos/">
+            All photos →
+          </a>
+          <a class="accent-link" href="/what-to-expect/">
+            What to expect →
+          </a>
+        </div>
+      </div>
+      <aside class="next-aside">
+        <NextMeetup compact />
+      </aside>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,66 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props {
+  photo: {
+    src: ImageMetadata;
+    alt: string;
+    caption: string;
+    panorama?: boolean;
+  };
+  caption?: string;
+  class?: string;
+  eager?: boolean;
+  zoom?: boolean;
+}
+const {
+  photo,
+  caption = photo.caption,
+  class: className,
+  eager = false,
+  zoom = true,
+} = Astro.props;
+const full = zoom
+  ? await getImage({
+      src: photo.src,
+      width: Math.min(photo.src.width, 1920),
+      format: "webp",
+      quality: 85,
+    })
+  : null;
+---
+
+<figure class:list={["print", className, { panorama: photo.panorama }]}>
+  {zoom ? (
+    <a
+      href={full!.src}
+      class="photo-link"
+      data-photo
+      data-caption={caption}
+      aria-label={`View photo: ${photo.alt}`}
+    >
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        widths={[400, 800, 1200]}
+        sizes="(max-width: 700px) 90vw, (max-width: 1100px) 60vw, 820px"
+        format="webp"
+        quality={82}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </a>
+  ) : (
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      widths={[400, 800, 1200]}
+      sizes="(max-width: 700px) 90vw, 440px"
+      format="webp"
+      quality={82}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  )}
+  <figcaption>{caption}</figcaption>
+</figure>

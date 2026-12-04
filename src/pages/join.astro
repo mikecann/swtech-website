@@ -1,0 +1,120 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import Print from "../components/Print.astro";
+import Doodle from "../components/Doodle.astro";
+import Icon from "../components/Icon.astro";
+import { photos } from "../data/photos";
+import {
+  site,
+  series,
+  nextMeetup,
+  dateLabel,
+  cancelledNotice,
+} from "../data/site";
+const notice = cancelledNotice();
+---
+
+<Layout title="Join us">
+  <header class="page-title wrap">
+    <h1>Join us</h1>
+    <p class="intro">
+      Free to attend. Anyone with an interest in tech is welcome.
+    </p>
+  </header>
+  <section class="border-section">
+    <div class="wrap section-pad join-grid">
+      <div class="join-steps">
+        <div class="numbered">
+          <span class="step-number">1</span>
+          <div>
+            <h2 class="sans-heading">{series.mastermind.name}: contact Mike</h2>
+            <p>
+              Masterminds are small, so send Mike a quick hello before your
+              first one so we know to expect you.
+            </p>
+            <div class="actions contact-options">
+              <a class="button" href={site.facebook}>
+                <Icon name="facebook" />
+                Facebook
+              </a>
+              {site.email ? (
+                <a class="button outline" href={`mailto:${site.email}`}>
+                  <Icon name="email" />
+                  Email Mike
+                </a>
+              ) : (
+                <span class="button outline pending-contact">
+                  <Icon name="email" />
+                  Email Mike
+                </span>
+              )}
+              {site.whatsapp ? (
+                <a
+                  class="button outline"
+                  href={`https://wa.me/${site.whatsapp}`}
+                >
+                  <Icon name="whatsapp" />
+                  WhatsApp
+                </a>
+              ) : (
+                <span class="button outline pending-contact">
+                  <Icon name="whatsapp" />
+                  WhatsApp
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+        <div class="numbered">
+          <span class="step-number">2</span>
+          <div>
+            <h2 class="sans-heading">{series.social.name}: RSVP on Luma</h2>
+            <p>
+              RSVP so we know how many tables to book. Questions? Email{" "}
+              <a href={`mailto:${site.groupEmail}`}>{site.groupEmail}</a>.
+            </p>
+            <div class="actions contact-options">
+              <a class="button" href={site.luma}>
+                RSVP on Luma
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="numbered">
+          <span class="step-number">3</span>
+          <div>
+            <h2 class="sans-heading">Come along</h2>
+            <p>
+              Next up is the{" "}
+              <span data-meetup-title>{nextMeetup.title}</span> on{" "}
+              <time
+                datetime={nextMeetup.start}
+                data-meetup-date
+                data-date-format="long-weekday"
+              >
+                {dateLabel(nextMeetup.date, true)}
+              </time>
+              , <span data-meetup-time>{nextMeetup.time}</span> at{" "}
+              <span data-meetup-place>{nextMeetup.venue}, Busselton</span>.
+            </p>
+            <p class="cancelled-notice" data-cancelled-notice hidden={!notice}>
+              {notice}
+            </p>
+          </div>
+        </div>
+        <div class="follow-group">
+          <a class="accent-link" href={site.group}>
+            Follow event updates on Facebook →
+          </a>
+        </div>
+      </div>
+      <div class="join-prints">
+        <div class="mike-print">
+          <Print photo={photos.rocky} class="tilted" />
+          <Doodle text="mike" variant="return" class="mike-note" />
+        </div>
+        <Print photo={photos.venue} />
+      </div>
+    </div>
+  </section>
+</Layout>
