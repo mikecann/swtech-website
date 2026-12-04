@@ -19,7 +19,7 @@ const eventDate = dateLabel(nextMeetup.date, true).split(" ");
   <header class="page-title wrap split-title">
     <h1>Events</h1>
     <p>
-      A {series.mastermind.name} on Tuesday evenings and a {series.social.name}
+      A {series.mastermind.name} on Tuesday evenings and a {series.social.name}{" "}
       on Saturday afternoons, each once a month.
     </p>
   </header>
@@ -28,12 +28,14 @@ const eventDate = dateLabel(nextMeetup.date, true).split(" ");
       <div>
         <span class="hand-note">next up</span>
         <h2 class="event-date">
-          <time datetime={nextMeetup.start}>
-            <span data-meetup-date data-date-format="event">
-              {eventDate[0]}
-              <br />
-              {eventDate.slice(1).join(" ")}
-            </span>
+          <time
+            datetime={nextMeetup.start}
+            data-meetup-date
+            data-date-format="event"
+          >
+            {eventDate[0]}
+            <br />
+            {eventDate.slice(1).join(" ")}
           </time>
         </h2>
         <p class="lead">

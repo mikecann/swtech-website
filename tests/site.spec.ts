@@ -1,4 +1,9 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+import {
+  upcomingMeetupsFor,
+  nextMeetupFor,
+  cancelledNotice,
+} from "../src/data/site";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 const events = JSON.parse(
@@ -93,87 +98,84 @@ test("all archive routes exist and unknown routes return a real 404", async ({
   const ics = await request.get("/meetup.ics");
   expect(ics.status()).toBe(200);
   const calendar = await ics.text();
-  expect(calendar).toContain("DTSTART:20261208T093000Z");
-  expect(calendar).toContain("DTEND:20261208T120000Z");
   expect(calendar).toContain("RRULE:FREQ=MONTHLY;BYDAY=2TU");
-  expect(calendar).toContain("EXDATE:20261208T093000Z");
+  expect(calendar).toMatch(/DTSTAMP:\d{8}T\d{6}Z\r\n/);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const locs = sitemap.match(/<loc>[^<]+<\/loc>/g) || [];
+  expect(new Set(locs).size).toBe(locs.length);
 });
+
+// The upcoming rows, next-meetup heading and notice come from the same
+// schedule the site builds from (socials.json included), so these hold however
+// many Saturday Socials are listed. schedule.spec.ts checks the dates
+// themselves against fixed data.
+const label = (date: string) =>
+  new Intl.DateTimeFormat("en-AU", {
+    timeZone: "Australia/Perth",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${date}T12:00:00+08:00`));
+async function expectScheduleAt(page: Page, iso: string) {
+  const now = new Date(iso);
+  const upcoming = upcomingMeetupsFor(now);
+  const next = nextMeetupFor(now);
+  await page.goto("/events/");
+  await expect(page.locator("[data-meetup-title]").first()).toHaveText(
+    next.title,
+  );
+  await expect(page.locator(".next-event time")).toHaveAttribute(
+    "datetime",
+    next.start,
+  );
+  await expect(page.locator(".event-row.upcoming time")).toHaveText(
+    upcoming.map((m) => label(m.date)),
+  );
+  await expect(page.locator(".event-row.upcoming [data-meetup-title]")).toHaveText(
+    upcoming.map((m) => m.title),
+  );
+  await expect(
+    page.locator(".event-row.upcoming .event-action [data-meetup-action-text]"),
+  ).toHaveText(upcoming.map((m) => (m.cancelled ? "Cancelled" : "Sign up")));
+  await expect(page.locator(".event-row.upcoming.cancelled")).toHaveCount(
+    upcoming.filter((m) => m.cancelled).length,
+  );
+  const notice = cancelledNotice(now);
+  if (notice)
+    await expect(page.locator("[data-cancelled-notice]")).toHaveText(notice);
+  else await expect(page.locator("[data-cancelled-notice]")).toBeHidden();
+  return upcoming;
+}
 test("a cancelled meetup is marked and skipped as the next one", async ({
   page,
 }) => {
   await page.clock.install({ time: new Date("2026-11-23T09:00:00+08:00") });
+  const upcoming = await expectScheduleAt(page, "2026-11-23T09:00:00+08:00");
+  expect(upcoming[0].title).toBe("December Mastermind");
+  expect(upcoming[0].cancelled).toBe(true);
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "Tuesday 12 Jan." }),
-  ).toBeVisible();
-  await expect(page.locator("[data-cancelled-notice]")).toHaveText(
-    "The December Mastermind is cancelled.",
+  await expect(page.locator("[data-cancelled-notice]")).toContainText(
+    "The December Mastermind",
   );
-  await page.goto("/events/");
-  await expect(page.locator("[data-meetup-title]").first()).toHaveText(
-    "January Mastermind",
-  );
-  await expect(page.locator(".event-row.upcoming time")).toHaveText([
-    "8 December 2026",
-    "12 January 2027",
-    "9 February 2027",
-  ]);
-  await expect(page.locator(".event-row.upcoming.cancelled time")).toHaveText(
-    "8 December 2026",
-  );
-  await expect(
-    page.locator(".event-row.upcoming .event-action [data-meetup-action-text]"),
-  ).toHaveText(["Cancelled", "Sign up", "Sign up"]);
 
   // Once the cancelled date has passed, the notice and the row go away.
   await page.clock.setFixedTime(new Date("2026-12-08T20:01:00+08:00"));
-  await page.reload();
-  await expect(page.locator("[data-cancelled-notice]")).toBeHidden();
-  await expect(page.locator(".event-row.upcoming time")).toHaveText([
-    "12 January 2027",
-    "9 February 2027",
-    "9 March 2027",
-  ]);
-  await expect(page.locator(".event-row.cancelled")).toHaveCount(0);
+  await expectScheduleAt(page, "2026-12-08T20:01:00+08:00");
 });
 test("next meetup rolls forward after the current one ends", async ({
   page,
 }) => {
   await page.clock.install({ time: new Date("2026-10-14T00:00:00+08:00") });
-  await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "Tuesday 10 Nov." }),
-  ).toBeVisible();
-  await page.goto("/events/");
-  await expect(page.locator("[data-upcoming]").first()).toBeVisible();
-  await expect(page.locator("[data-meetup-title]").first()).toHaveText(
-    "November Mastermind",
-  );
-  await expect(page.locator(".event-row.upcoming time")).toHaveText([
-    "10 November 2026",
-    "8 December 2026",
-    "12 January 2027",
-  ]);
+  await expectScheduleAt(page, "2026-10-14T00:00:00+08:00");
   await expect(
     page.locator(".event-row.upcoming .event-name p").first(),
   ).toHaveText("Kyst Boardroom, Busselton. 5:30 to 8pm AWST.");
 
   // A cached static page must advance all three dates, not repeat the next
-  // meetup in every row. Masterminds finish around 8pm.
+  // meetup in every row.
   await page.clock.setFixedTime(new Date("2026-11-10T20:01:00+08:00"));
   await page.reload();
-  await expect(page.locator(".event-row.upcoming time")).toHaveText([
-    "8 December 2026",
-    "12 January 2027",
-    "9 February 2027",
-  ]);
-  await expect(
-    page.locator(".event-row.upcoming [data-meetup-title]"),
-  ).toHaveText([
-    "December Mastermind",
-    "January Mastermind",
-    "February Mastermind",
-  ]);
+  await expectScheduleAt(page, "2026-11-10T20:01:00+08:00");
 });
 test("local page links and assets resolve", async ({ page, request }) => {
   const paths = new Set<string>();

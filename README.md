@@ -20,23 +20,22 @@ npm run dev
 
 Edit, commit and push to `main`. Cloudflare builds and deploys every push to `main` within a minute or two.
 
-- **Add a Saturday Social**: add an entry to `src/data/socials.json`. Only `date` is needed; the rest default to 2pm to 5pm at Rocky Ridge.
+- **Add a Saturday Social**: add an entry to `src/data/socials.json`. Only `date` is needed (it must be a Saturday); the rest default to 2pm to 5pm at Rocky Ridge, and the time shown on the site follows `start` and `end` unless you set `time`.
 
   ```json
   [
     {
-      "date": "2027-01-17",
+      "date": "2027-01-16",
       "rsvp": "https://luma.com/your-event",
       "start": "14:00",
       "end": "17:00",
-      "venue": "Rocky Ridge",
-      "time": "From 2pm AWST"
+      "venue": "Rocky Ridge"
     }
   ]
   ```
 
-  Set `"cancelled": true` to show it as called off. Past entries drop off the upcoming list on their own; to keep one in the archive, add it to `src/data/events.json` with `"series": "social"`.
-- **Masterminds** are worked out from the second-Tuesday rule in `src/data/site.ts`, so there's nothing to add. To call one off, add its date to `cancelledDates` in the same file.
+  Set `"cancelled": true` to show it as called off. A typo (a bad date, a day that isn't a Saturday, an end before the start) fails the build with the entry named, so the live site stays as it was. Past entries drop off the upcoming list and the calendar download on their own. To keep one in the archive, add it to `src/data/events.json`, for example `{ "date": "2027-01-16", "title": "January Social", "venue": "Rocky Ridge", "evidence": "calendar", "series": "social", "rsvp": "https://luma.com/your-event" }`.
+- **Masterminds** are worked out from the second-Tuesday rule in `src/data/schedule.ts`, so there's nothing to add. To call one off, add its date to `cancelledDates` in `src/data/site.ts`.
 - **Past meetups**: `src/data/events.json`. Photos are in `assets/events/` and wired up in `src/data/photos.ts`.
 - **Pages**: `src/pages/`. The code of conduct is `src/pages/code-of-conduct.astro`.
 - **Contact details**: the top of `src/data/site.ts`.

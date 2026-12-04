@@ -3,7 +3,6 @@ export function GET({ site }: { site: URL | undefined }) {
   const paths = [
     "",
     "events/",
-    "events/2026-09-15/",
     "what-to-expect/",
     "photos/",
     "join/",

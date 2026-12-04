@@ -26,7 +26,11 @@ const {
 } = Astro.props;
 const photo = photoForDate(event.date);
 const href = upcoming
-  ? joinHref({ series: event.series || "mastermind", rsvp: event.rsvp })
+  ? joinHref({
+      series: event.series || "mastermind",
+      rsvp: event.rsvp,
+      cancelled: event.cancelled,
+    })
   : hrefOverride || `/events/${event.date}/`;
 const place = event.venue ? `${event.venue}, Busselton` : "Busselton";
 const cancelled = upcoming && !!event.cancelled;
@@ -38,6 +42,7 @@ const cancelled = upcoming && !!event.cancelled;
     { "with-photo": !!photo, upcoming, simple, cancelled },
   ]}
   data-meetup-index={upcoming ? meetupIndex : undefined}
+  data-series={event.series || "mastermind"}
 >
   {!simple &&
     (photo ? (
