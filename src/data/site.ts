@@ -15,7 +15,7 @@ export const site = {
   description:
     "Free, friendly tech meetups in Busselton and the South West. Evening Masterminds and Saturday Socials for anyone into tech.",
   luma: "https://luma.com/SouthwestTech",
-  groupEmail: "southwesttech.au@gmail.com",
+  groupEmail: "hello@swtech.au",
   email: import.meta.env?.PUBLIC_CONTACT_EMAIL || "mike.cann@gmail.com",
   whatsapp: (import.meta.env?.PUBLIC_WHATSAPP_NUMBER || "61481092014").replace(
     /\D/g,

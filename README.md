@@ -58,3 +58,7 @@ They check layouts at phone, tablet and desktop widths, accessibility, keyboard 
 ## Hosting
 
 Cloudflare Workers Builds is connected to this repo: each push to `main` runs `npm run build` then `npx wrangler deploy`, which publishes `dist/` as static assets on the `swtech` Worker. `swtech.au` and `www.swtech.au` are custom domains in `wrangler.jsonc`. The domain is registered at VentraIP and uses Cloudflare nameservers.
+
+## Email
+
+hello@swtech.au uses Cloudflare Email Routing. A routing rule sends it to this Worker (`worker/index.ts`), which forwards each message to every address in `ORGANISERS`. To add someone, add their address there and add it under Email Routing > Destination addresses in Cloudflare; it only starts receiving once they click the confirm email Cloudflare sends them.
