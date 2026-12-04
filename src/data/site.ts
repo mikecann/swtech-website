@@ -1,12 +1,13 @@
 import socialsJson from "./socials.json";
 import {
   makeSchedule,
+  cancelledDates,
   joinHref as joinHrefFor,
   series,
   type Social,
 } from "./schedule";
 
-export { series };
+export { series, cancelledDates };
 export type { Series, Meetup } from "./schedule";
 
 export const site = {
@@ -24,10 +25,6 @@ export const site = {
   ),
   city: "Busselton",
 };
-
-// Dates (YYYY-MM-DD) of regular Masterminds that won't go ahead. They still
-// show in the upcoming list, marked cancelled, but are never the "next" meetup.
-export const cancelledDates = new Set(["2026-12-08"]);
 
 export const { upcomingMeetupsFor, nextMeetupFor, cancelledNotice, calendar } =
   makeSchedule(socialsJson as Social[], cancelledDates);

@@ -1,9 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import {
-  upcomingMeetupsFor,
-  nextMeetupFor,
-  cancelledNotice,
-} from "../src/data/site";
+import { makeSchedule, cancelledDates } from "../src/data/schedule";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 const events = JSON.parse(
@@ -105,6 +101,12 @@ test("all archive routes exist and unknown routes return a real 404", async ({
   expect(new Set(locs).size).toBe(locs.length);
 });
 
+const { upcomingMeetupsFor, nextMeetupFor, cancelledNotice } = makeSchedule(
+  JSON.parse(
+    readFileSync(new URL("../src/data/socials.json", import.meta.url), "utf8"),
+  ),
+  cancelledDates,
+);
 // The upcoming rows, next-meetup heading and notice come from the same
 // schedule the site builds from (socials.json included), so these hold however
 // many Saturday Socials are listed. schedule.spec.ts checks the dates

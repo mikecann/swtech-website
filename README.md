@@ -35,7 +35,7 @@ Edit, commit and push to `main`. Cloudflare builds and deploys every push to `ma
   ```
 
   Set `"cancelled": true` to show it as called off. A typo (a bad date, a day that isn't a Saturday, an end before the start) fails the build with the entry named, so the live site stays as it was. Past entries drop off the upcoming list and the calendar download on their own. To keep one in the archive, add it to `src/data/events.json`, for example `{ "date": "2027-01-16", "title": "January Social", "venue": "Rocky Ridge", "evidence": "calendar", "series": "social", "rsvp": "https://luma.com/your-event" }`.
-- **Masterminds** are worked out from the second-Tuesday rule in `src/data/schedule.ts`, so there's nothing to add. To call one off, add its date to `cancelledDates` in `src/data/site.ts`.
+- **Masterminds** are worked out from the second-Tuesday rule in `src/data/schedule.ts`, so there's nothing to add. To call one off, add its date to `cancelledDates` in the same file.
 - **Past meetups**: `src/data/events.json`. Photos are in `assets/events/` and wired up in `src/data/photos.ts`.
 - **Pages**: `src/pages/`. The code of conduct is `src/pages/code-of-conduct.astro`.
 - **Contact details**: the top of `src/data/site.ts`.

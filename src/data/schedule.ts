@@ -3,6 +3,10 @@
 
 export type Series = "mastermind" | "social";
 
+// Dates (YYYY-MM-DD) of regular Masterminds that won't go ahead. They still
+// show in the upcoming list, marked cancelled, but are never the "next" meetup.
+export const cancelledDates = new Set(["2026-12-08"]);
+
 export const series = {
   mastermind: {
     name: "Mastermind",
