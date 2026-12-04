@@ -72,9 +72,9 @@ const heroDate = new Intl.DateTimeFormat("en-AU", {
     <div class="wrap night-strip">
       <div>
         <h2>
-          Two ways
+          Two monthly
           <br />
-          to meet
+          meetups
         </h2>
         <p class="muted">Come to one, or both.</p>
       </div>
@@ -83,8 +83,9 @@ const heroDate = new Intl.DateTimeFormat("en-AU", {
           <span class="step-number">Tue</span>
           <h3>{series.mastermind.name}</h3>
           <p>
-            Evenings at {series.mastermind.venue}. Show what you're working on,
-            bring a problem, and report back next month.
+            The structured one. Tuesday evenings at {series.mastermind.venue}:
+            show what you're working on, bring a problem, and report back next
+            month.
           </p>
           <a class="accent-link" href="/what-to-expect/#mastermind">
             How it runs →
@@ -94,8 +95,8 @@ const heroDate = new Intl.DateTimeFormat("en-AU", {
           <span class="step-number">Sat</span>
           <h3>{series.social.name}</h3>
           <p>
-            Afternoons at {series.social.venue}. Grab a drink, find someone
-            interesting and talk about what you're building or breaking.
+            The casual one. Saturday afternoons at {series.social.venue}: grab
+            a drink and talk about whatever tech you're into.
           </p>
           <a class="accent-link" href="/what-to-expect/#social">
             More about it →
@@ -108,8 +109,8 @@ const heroDate = new Intl.DateTimeFormat("en-AU", {
     <div class="wrap section-pad">
       <div class="section-heading">
         <h2>Upcoming and past meetups</h2>
-        <a class="accent-link" href="/photos/">
-          All photos →
+        <a class="accent-link" href="/events/">
+          See all events →
         </a>
       </div>
       {featured[0] && <EventRow event={featured[0]} simple />}
@@ -126,9 +127,6 @@ const heroDate = new Intl.DateTimeFormat("en-AU", {
       {featured.slice(1).map((event) => (
         <EventRow event={event} simple />
       ))}
-      <a class="all-events-link" href="/events/">
-        See all meetups →
-      </a>
     </div>
   </section>
 </Layout>
