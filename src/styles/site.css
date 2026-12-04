@@ -708,6 +708,9 @@ a:focus-visible {
 .glance tfoot td {
   padding-top: 24px;
 }
+.glance .accent-link {
+  font-size: inherit;
+}
 .faq {
   margin: 24px 0 0;
 }

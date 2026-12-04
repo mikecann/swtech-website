@@ -32,13 +32,21 @@ const socialSteps = [
     "No agenda and no slides. Find someone interesting and chat about whatever tech you're into.",
   ],
 ];
-const glance = [
+type Cell = string | { text: string; href: string };
+const glance: [string, Cell, Cell][] = [
   [
     "When",
     "Second Tuesday of the month, 5:30 to 8pm",
     "A Saturday afternoon each month, from 2pm",
   ],
-  ["Where", series.mastermind.venue, series.social.venue],
+  [
+    "Where",
+    {
+      text: `${series.mastermind.venue}, Busselton`,
+      href: series.mastermind.map,
+    },
+    { text: `${series.social.venue}, Busselton`, href: series.social.map },
+  ],
   [
     "What happens",
     "Show and tell, bring a problem, report back next month",
@@ -109,8 +117,17 @@ const questions = [
           {glance.map(([label, mastermind, social]) => (
             <tr>
               <th scope="row">{label}</th>
-              <td>{mastermind}</td>
-              <td>{social}</td>
+              {[mastermind, social].map((cell) => (
+                <td>
+                  {typeof cell === "string" ? (
+                    cell
+                  ) : (
+                    <a class="accent-link" href={cell.href}>
+                      {cell.text}
+                    </a>
+                  )}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>

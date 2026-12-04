@@ -12,10 +12,12 @@ export const series = {
     name: "Mastermind",
     time: "5:30 to 8pm AWST",
     venue: "Kyst Boardroom",
+    map: "https://www.google.com/maps/search/?api=1&query=KYST%2C+1+Foreshore+Parade%2C+Busselton+WA+6280",
   },
   social: {
     name: "Saturday Social",
     venue: "Rocky Ridge",
+    map: "https://www.google.com/maps/search/?api=1&query=Rocky+Ridge%2C+10+Marine+Terrace%2C+Busselton+WA+6280",
     start: "14:00",
     hours: 3,
   },
