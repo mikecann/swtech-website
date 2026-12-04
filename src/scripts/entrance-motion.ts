@@ -50,7 +50,7 @@ if (
     "main .faq > div",
     "main .actions",
     "main .event-row",
-    "main .note-card",
+    "main .glance tr",
     "main .button",
     "main .accent-link",
     "main .calendar-link",

@@ -2,7 +2,7 @@
 import Layout from "../layouts/SiteLayout.astro";
 import Print from "../components/Print.astro";
 import { photos } from "../data/photos";
-import { site } from "../data/site";
+import { site, series } from "../data/site";
 const steps = [
   [
     "The host recaps last month",
@@ -20,6 +20,37 @@ const steps = [
     "Follow up next month",
     "The host notes each topic and question, and next month you tell us how it went. That is the accountability part, and it is why the format works.",
   ],
+];
+const socialSteps = [
+  [
+    "Drop in from 2pm",
+    "Arrive when it suits you and leave when you like. It usually runs until about 5.",
+  ],
+  ["Grab a drink", "Rocky Ridge is a licensed venue, so it's 18+."],
+  [
+    "Talk about whatever",
+    "No agenda and no slides. Find someone interesting and chat about whatever tech you're into.",
+  ],
+];
+const glance = [
+  [
+    "When",
+    "Second Tuesday of the month, 5:30 to 8pm",
+    "A Saturday afternoon each month, from 2pm",
+  ],
+  ["Where", series.mastermind.venue, series.social.venue],
+  [
+    "What happens",
+    "Show and tell, bring a problem, report back next month",
+    "Drinks and a chat, no agenda",
+  ],
+  [
+    "Bring",
+    "Something you're working on and something you're stuck on",
+    "Just yourself",
+  ],
+  ["Hosted by", "Mike and Keith", "Keiran"],
+  ["To come", "Contact Mike first", "RSVP on Luma"],
 ];
 const questions = [
   [
@@ -56,11 +87,51 @@ const questions = [
       Southwest Tech is a group for anyone in Busselton and the South West with
       an interest in tech. Developers, yes, but also anyone who builds, tinkers,
       or just likes talking about how things work. We meet to share ideas, help
-      each other grow, and feel a bit more connected down here. It started as
-      two groups, South West Devs and Southwest Tech, that merged at the end of
-      2026.
+      each other grow, and feel a bit more connected down here. There are two
+      kinds of meetup, and you can come to either or both.
     </p>
   </header>
+  <section class="border-section">
+    <div class="wrap section-pad">
+      <table class="glance">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">
+              <a href="#mastermind">{series.mastermind.name}</a>
+            </th>
+            <th scope="col">
+              <a href="#social">{series.social.name}</a>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {glance.map(([label, mastermind, social]) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td>{mastermind}</td>
+              <td>{social}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td>
+              <a class="button" href="/join/">
+                Contact Mike
+              </a>
+            </td>
+            <td>
+              <a class="button" href={site.luma}>
+                RSVP on Luma
+              </a>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
   <section class="border-section">
     <div class="wrap section-pad format-grid" id="mastermind">
       <div>
@@ -70,8 +141,8 @@ const questions = [
           night runs
         </h2>
         <p class="muted">
-          Once a month, 5:30 to 8pm at Kyst Boardroom. The host keeps things
-          moving so everyone gets a turn.
+          Second Tuesday of the month, 5:30 to 8pm at Kyst Boardroom. The host
+          keeps things moving so everyone gets a turn.
         </p>
         <Print photo={photos.venue} class="venue-print" />
       </div>
@@ -89,38 +160,34 @@ const questions = [
     </div>
   </section>
   <section class="border-section">
-    <div class="wrap section-pad two-column">
+    <div class="wrap section-pad format-grid flip" id="social">
       <div>
-        <h2>Your first Mastermind</h2>
-        <p>
-          For a Mastermind, contact Mike before you come so we know to expect
-          you. It is free, and nobody expects you to buy food or a drink. Bring
-          something you have been working on and something you are stuck on, and
-          you will slot straight into the format.
-        </p>
-        <a class="button" href="/join/">
-          Contact Mike to come along
-        </a>
-        <aside class="note-card">
-          <span>Bring along:</span>
+        <h2>
+          How a Saturday
           <br />
-          something you’ve been working on
-          <br />
-          something you’re stuck on
-        </aside>
-      </div>
-      <div>
-        <h2 id="social">Saturday Social</h2>
-        <p>
-          The relaxed one. A Saturday afternoon each month at Rocky Ridge in
-          Busselton. Show up, grab a drink, find someone interesting to talk to.
-          No agenda, no slides. Arrive when you like, leave when you like. RSVP
-          on Luma so we can book enough tables. 18+, as it's a licensed venue.
+          Social goes
+        </h2>
+        <p class="muted">
+          One Saturday afternoon a month at Rocky Ridge in Busselton. Keiran
+          hosts.
         </p>
-        <a class="accent-link" href={site.luma}>
-          RSVP on Luma →
-        </a>
+        <Print
+          photo={photos.rocky}
+          caption="Rocky Ridge, Busselton"
+          class="venue-print social-print"
+        />
       </div>
+      <ol class="format-steps">
+        {socialSteps.map(([title, text], i) => (
+          <li>
+            <span class="step-number">{i + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
   <section class="border-section">

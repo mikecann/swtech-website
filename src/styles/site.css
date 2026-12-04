@@ -655,29 +655,58 @@ a:focus-visible {
 .format-steps p {
   margin-top: 4px;
 }
-.two-column {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 72px;
+/* The Saturday Social section mirrors the Mastermind one: photo column on the right. */
+.format-grid.flip {
+  grid-template-columns: 1fr 400px;
 }
-.two-column .button {
-  margin-top: 24px;
+.format-grid.flip > div {
+  grid-column: 2;
+  grid-row: 1;
 }
-.note-card {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: var(--hand);
-  font-size: 27px;
-  line-height: 1.25;
-  padding: 20px 24px;
-  margin: 28px 12px 0;
-  width: max-content;
-  max-width: 95%;
-  transform: rotate(-2deg);
-  box-shadow: 0 14px 30px #0005;
+.format-grid.flip > .format-steps {
+  grid-column: 1;
+  grid-row: 1;
 }
-.note-card span {
-  font-size: 30px;
+.social-print {
+  transform: rotate(1.2deg);
+}
+.glance {
+  width: 100%;
+  border-collapse: collapse;
+}
+.glance th,
+.glance td {
+  padding: 16px 24px 16px 0;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.glance thead th {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  padding-bottom: 20px;
+}
+.glance thead a {
+  color: inherit;
+}
+.glance tbody th,
+.glance tbody td {
+  border-top: 1px solid var(--line);
+}
+.glance tbody th {
+  width: 160px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.glance tbody td {
+  color: var(--body);
+  width: calc((100% - 160px) / 2);
+}
+.glance tfoot td {
+  padding-top: 24px;
 }
 .faq {
   margin: 24px 0 0;
@@ -1055,6 +1084,9 @@ body:has(dialog[open]) {
     grid-template-columns: 32% 1fr;
     gap: 48px;
   }
+  .format-grid.flip {
+    grid-template-columns: 1fr 32%;
+  }
   .join-grid {
     grid-template-columns: 1.5fr 1fr;
     gap: 48px;
@@ -1082,12 +1114,6 @@ body:has(dialog[open]) {
   }
   .next-event {
     gap: 48px;
-  }
-  .two-column {
-    gap: 48px;
-  }
-  .note-card {
-    font-size: 24px;
   }
   .conduct-layout {
     grid-template-columns: 230px 1fr;
@@ -1214,6 +1240,12 @@ body:has(dialog[open]) {
     grid-template-columns: 34% 1fr;
     gap: 32px;
   }
+  .format-grid.flip {
+    grid-template-columns: 1fr 34%;
+  }
+  .glance tbody th {
+    width: 120px;
+  }
   .format-steps li {
     gap: 16px;
   }
@@ -1266,16 +1298,6 @@ body:has(dialog[open]) {
   }
   .site-footer p {
     max-width: 450px;
-  }
-  .two-column {
-    gap: 32px;
-  }
-  .note-card {
-    font-size: 21px;
-    padding: 18px;
-  }
-  .note-card span {
-    font-size: 26px;
   }
   .conduct-layout {
     grid-template-columns: 190px 1fr;
@@ -1560,6 +1582,37 @@ body:has(dialog[open]) {
   .format-grid {
     display: block;
   }
+  .glance thead th {
+    font-size: 24px;
+  }
+  .glance thead td,
+  .glance tfoot td:first-child {
+    display: none;
+  }
+  .glance tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .glance th,
+  .glance td {
+    padding-right: 0;
+  }
+  .glance tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    padding-bottom: 4px;
+  }
+  .glance tbody td {
+    width: auto;
+    border-top: 0;
+    padding-top: 0;
+    font-size: 15px;
+  }
+  .glance .button {
+    white-space: normal;
+    padding-inline: 16px;
+  }
   .format-grid > div {
     max-width: 540px;
   }
@@ -1574,19 +1627,6 @@ body:has(dialog[open]) {
   }
   .format-steps .step-number {
     font-size: 40px;
-  }
-  .two-column {
-    display: block;
-  }
-  .two-column > div + div {
-    margin-top: 40px;
-  }
-  .note-card {
-    font-size: 25px;
-    margin-top: 24px;
-  }
-  .note-card span {
-    font-size: 28px;
   }
   .faq > div {
     display: block;
@@ -1785,10 +1825,6 @@ body:has(dialog[open]) {
   }
   .event-date {
     font-size: 42px;
-  }
-  .note-card {
-    font-size: 22px;
-    padding: 16px;
   }
   .join-prints {
     width: calc(100% - 24px);
