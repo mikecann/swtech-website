@@ -101,12 +101,16 @@ test("all archive routes exist and unknown routes return a real 404", async ({
   expect(new Set(locs).size).toBe(locs.length);
 });
 
-const { upcomingMeetupsFor, nextMeetupFor, cancelledNotice } = makeSchedule(
-  JSON.parse(
-    readFileSync(new URL("../src/data/socials.json", import.meta.url), "utf8"),
-  ),
-  cancelledDates,
-);
+const { upcomingMeetupsFor, nextMeetupFor, nextOfSeries, cancelledNotice } =
+  makeSchedule(
+    JSON.parse(
+      readFileSync(
+        new URL("../src/data/socials.json", import.meta.url),
+        "utf8",
+      ),
+    ),
+    cancelledDates,
+  );
 // The upcoming rows, next-meetup heading and notice come from the same
 // schedule the site builds from (socials.json included), so these hold however
 // many Saturday Socials are listed. schedule.spec.ts checks the dates
@@ -133,9 +137,9 @@ async function expectScheduleAt(page: Page, iso: string) {
   await expect(page.locator(".event-row.upcoming time")).toHaveText(
     upcoming.map((m) => label(m.date)),
   );
-  await expect(page.locator(".event-row.upcoming [data-meetup-title]")).toHaveText(
-    upcoming.map((m) => m.title),
-  );
+  await expect(
+    page.locator(".event-row.upcoming [data-meetup-title]"),
+  ).toHaveText(upcoming.map((m) => m.title));
   await expect(
     page.locator(".event-row.upcoming .event-action [data-meetup-action-text]"),
   ).toHaveText(upcoming.map((m) => (m.cancelled ? "Cancelled" : "Sign up")));
@@ -178,6 +182,31 @@ test("next meetup rolls forward after the current one ends", async ({
   await page.clock.setFixedTime(new Date("2026-11-10T20:01:00+08:00"));
   await page.reload();
   await expectScheduleAt(page, "2026-11-10T20:01:00+08:00");
+});
+test("Saturday Social shows its next date, or says dates are coming", async ({
+  page,
+}) => {
+  const social = nextOfSeries("social");
+  for (const path of ["/", "/events/"]) {
+    await page.goto(path);
+    await expect(page.locator(".social-soon")).toHaveCount(1);
+    if (social) await expect(page.locator(".social-soon")).toBeHidden();
+    else await expect(page.locator(".social-soon")).toBeVisible();
+  }
+  await page.goto("/join/");
+  const box = page.locator('[data-next-series="social"]');
+  if (social) {
+    await expect(box.locator("[data-has-dates]")).toBeVisible();
+    await expect(box.locator("[data-no-dates]")).toBeHidden();
+  } else {
+    await expect(box.locator("[data-no-dates]")).toContainText(
+      "dates coming soon",
+    );
+    await expect(box.locator("[data-has-dates]")).toBeHidden();
+    await expect(
+      box.getByRole("link", { name: "RSVP on Luma" }),
+    ).toHaveAttribute("href", "https://luma.com/SouthwestTech");
+  }
 });
 test("local page links and assets resolve", async ({ page, request }) => {
   const paths = new Set<string>();

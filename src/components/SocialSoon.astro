@@ -1,0 +1,26 @@
+---
+// Stands in for the Saturday Social in upcoming lists while no date is set.
+import { nextOfSeries, series, site } from "../data/site";
+const { simple = false } = Astro.props;
+---
+
+<div data-next-series="social">
+  <article
+    class:list={["event-row", "upcoming", "social-soon", { simple }]}
+    data-no-dates
+    hidden={!!nextOfSeries("social")}
+  >
+    {!simple && <span class="no-photo future-photo">No date yet</span>}
+    <span class="soon-date">Dates coming soon</span>
+    <div class="event-name">
+      <a href={site.luma}>{series.social.name}</a>
+      {!simple && <p>{series.social.venue}, Busselton.</p>}
+    </div>
+    {simple && (
+      <span class="event-place">{series.social.venue}, Busselton</span>
+    )}
+    <a class:list={["event-action", { button: !simple }]} href={site.luma}>
+      Follow on Luma
+    </a>
+  </article>
+</div>

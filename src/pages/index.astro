@@ -3,6 +3,7 @@ import Layout from "../layouts/SiteLayout.astro";
 import Print from "../components/Print.astro";
 import Doodle from "../components/Doodle.astro";
 import EventRow from "../components/EventRow.astro";
+import SocialSoon from "../components/SocialSoon.astro";
 import events from "../data/events.json";
 import { photos } from "../data/photos";
 import {
@@ -12,7 +13,6 @@ import {
   series,
 } from "../data/site";
 const notice = cancelledNotice();
-const featured = events.filter((e) => e.evidence === "photo");
 const heroDate = new Intl.DateTimeFormat("en-AU", {
   timeZone: "Australia/Perth",
   weekday: "long",
@@ -95,8 +95,8 @@ const heroDate = new Intl.DateTimeFormat("en-AU", {
           <span class="step-number">Sat</span>
           <h3>{series.social.name}</h3>
           <p>
-            The casual one. Saturday afternoons at {series.social.venue}: grab
-            a drink and talk about whatever tech you're into.
+            The casual one. Saturday afternoons at {series.social.venue}: grab a
+            drink and talk about whatever tech you're into.
           </p>
           <a class="accent-link" href="/what-to-expect/#social">
             More about it →
@@ -113,18 +113,15 @@ const heroDate = new Intl.DateTimeFormat("en-AU", {
           See all events →
         </a>
       </div>
-      {featured[0] && <EventRow event={featured[0]} simple />}
+      <p class="list-label">Coming up</p>
       <div data-upcoming>
         {upcomingMeetups.map((event, meetupIndex) => (
-          <EventRow
-            event={event}
-            meetupIndex={meetupIndex}
-            upcoming
-            simple
-          />
+          <EventRow event={event} meetupIndex={meetupIndex} upcoming simple />
         ))}
       </div>
-      {featured.slice(1).map((event) => (
+      <SocialSoon simple />
+      <p class="list-label">Recent</p>
+      {events.slice(0, 4).map((event) => (
         <EventRow event={event} simple />
       ))}
     </div>

@@ -69,7 +69,9 @@ const clock = (hhmm: string) => {
   const [h, m] = hhmm.split(":").map(Number);
   const suffix = h >= 12 ? "pm" : "am";
   const hour = h % 12 || 12;
-  return m ? `${hour}:${String(m).padStart(2, "0")}${suffix}` : `${hour}${suffix}`;
+  return m
+    ? `${hour}:${String(m).padStart(2, "0")}${suffix}`
+    : `${hour}${suffix}`;
 };
 
 // Turn a socials.json entry into a meetup, refusing anything that would
@@ -79,9 +81,13 @@ export function socialMeetup(social: Social): Meetup {
   const fail = (why: string) => {
     throw new Error(`socials.json entry ${JSON.stringify(social)}: ${why}`);
   };
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(social.date || "")) fail("date must be YYYY-MM-DD");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(social.date || ""))
+    fail("date must be YYYY-MM-DD");
   const day = new Date(`${social.date}T12:00:00Z`);
-  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== social.date)
+  if (
+    Number.isNaN(day.getTime()) ||
+    day.toISOString().slice(0, 10) !== social.date
+  )
     fail("date is not a real date");
   if (day.getUTCDay() !== 6) fail("date is not a Saturday");
   for (const field of ["start", "end"] as const) {
@@ -93,7 +99,9 @@ export function socialMeetup(social: Social): Meetup {
   const start = `${social.date}T${startClock}:00+08:00`;
   const end = social.end
     ? `${social.date}T${social.end}:00+08:00`
-    : new Date(Date.parse(start) + series.social.hours * 3600_000).toISOString();
+    : new Date(
+        Date.parse(start) + series.social.hours * 3600_000,
+      ).toISOString();
   if (Date.parse(end) <= Date.parse(start)) fail("end must be after start");
   return {
     date: social.date,
@@ -170,6 +178,13 @@ export function makeSchedule(socials: Social[], cancelledDates: Set<string>) {
     return upcomingMeetupsFor(now, 24).find((meetup) => !meetup.cancelled)!;
   }
 
+  // The next meetup of one series that is going ahead, if any is scheduled.
+  function nextOfSeries(kind: Series, now = new Date()) {
+    return upcomingMeetupsFor(now, 24).find(
+      (meetup) => meetup.series === kind && !meetup.cancelled,
+    );
+  }
+
   // Cancelled meetups before the next one that is going ahead, for a short
   // notice next to the next date.
   function cancelledNotice(now = new Date()) {
@@ -186,8 +201,12 @@ export function makeSchedule(socials: Social[], cancelledDates: Set<string>) {
   // each Saturday Social that hasn't happened yet.
   function calendar(now = new Date(), luma = "") {
     const utc = (iso: string) =>
-      new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const text = (value: string) => value.replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
+      new Date(iso)
+        .toISOString()
+        .replace(/[-:]/g, "")
+        .replace(/\.\d{3}/, "");
+    const text = (value: string) =>
+      value.replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
     const stamp = utc(now.toISOString());
     const socialEvents = upcomingSocials(now)
       .filter((social) => !social.cancelled)
@@ -228,7 +247,13 @@ export function makeSchedule(socials: Social[], cancelledDates: Set<string>) {
     return lines.join("\r\n") + "\r\n";
   }
 
-  return { upcomingMeetupsFor, nextMeetupFor, cancelledNotice, calendar };
+  return {
+    upcomingMeetupsFor,
+    nextMeetupFor,
+    nextOfSeries,
+    cancelledNotice,
+    calendar,
+  };
 }
 
 // Where an upcoming meetup's links go: Luma for a Social, the join page for a

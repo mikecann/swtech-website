@@ -128,26 +128,49 @@ const nav = [
       import {
         upcomingMeetupsFor,
         nextMeetupFor,
+        nextOfSeries,
         cancelledNotice,
         dateLabel,
         joinHref,
+        type Series,
       } from "../data/site";
 
       const liveMeetups = upcomingMeetupsFor(new Date());
       const liveNext = nextMeetupFor(new Date());
       // Each upcoming row has its own month, cancelled ones included. Hero and
       // sidebar use the next meetup that is going ahead.
+      // Inside [data-next-series] the fields follow that series' next meetup.
+      // Its [data-has-dates] parts show only when one is scheduled, and its
+      // [data-no-dates] parts only when none is.
       const meetupFor = (element: HTMLElement) => {
         const row = element.closest<HTMLElement>("[data-meetup-index]");
-        return row ? liveMeetups[Number(row.dataset.meetupIndex)] : liveNext;
+        if (row) return liveMeetups[Number(row.dataset.meetupIndex)];
+        const box = element.closest<HTMLElement>("[data-next-series]");
+        if (box) return nextOfSeries(box.dataset.nextSeries as Series);
+        return liveNext;
       };
       document
+        .querySelectorAll<HTMLElement>("[data-next-series]")
+        .forEach((box) => {
+          const has = !!nextOfSeries(box.dataset.nextSeries as Series);
+          box
+            .querySelectorAll<HTMLElement>("[data-has-dates]")
+            .forEach((element) => (element.hidden = !has));
+          box
+            .querySelectorAll<HTMLElement>("[data-no-dates]")
+            .forEach((element) => (element.hidden = has));
+        });
+      document
         .querySelectorAll<HTMLElement>("[data-meetup-title]")
-        .forEach((element) => (element.textContent = meetupFor(element).title));
+        .forEach((element) => {
+          const meetup = meetupFor(element);
+          if (meetup) element.textContent = meetup.title;
+        });
       document
         .querySelectorAll<HTMLTimeElement>("[data-meetup-date]")
         .forEach((element) => {
           const liveMeetup = meetupFor(element);
+          if (!liveMeetup) return;
           const format = element.dataset.dateFormat;
           const label = dateLabel(
             liveMeetup.date,
@@ -175,6 +198,7 @@ const nav = [
         .querySelectorAll<HTMLElement>("[data-meetup-place]")
         .forEach((element) => {
           const meetup = meetupFor(element);
+          if (!meetup) return;
           const place = `${meetup.venue}, Busselton`;
           element.textContent =
             element.dataset.meetupPlace === "long"
@@ -183,20 +207,29 @@ const nav = [
         });
       document
         .querySelectorAll<HTMLElement>("[data-meetup-time]")
-        .forEach((element) => (element.textContent = meetupFor(element).time));
+        .forEach((element) => {
+          const meetup = meetupFor(element);
+          if (meetup) element.textContent = meetup.time;
+        });
       document
         .querySelectorAll<HTMLElement>("[data-meetup-venue]")
-        .forEach((element) => (element.textContent = meetupFor(element).venue));
+        .forEach((element) => {
+          const meetup = meetupFor(element);
+          if (meetup) element.textContent = meetup.venue;
+        });
       document
         .querySelectorAll<HTMLAnchorElement>("a[data-meetup-href]")
-        .forEach((link) => (link.href = joinHref(meetupFor(link))));
+        .forEach((link) => {
+          const meetup = meetupFor(link);
+          if (meetup) link.href = joinHref(meetup);
+        });
       document
         .querySelectorAll<HTMLElement>("[data-meetup-index]")
         .forEach((row) => {
           row
             .querySelectorAll<HTMLAnchorElement>("a")
-            .forEach((link) => (link.href = joinHref(meetupFor(row))));
-          const cancelled = !!meetupFor(row).cancelled;
+            .forEach((link) => (link.href = joinHref(meetupFor(row)!)));
+          const cancelled = !!meetupFor(row)!.cancelled;
           row.classList.toggle("cancelled", cancelled);
           const action = row.querySelector<HTMLElement>("[data-meetup-action]");
           const text = action?.querySelector("[data-meetup-action-text]");
@@ -215,7 +248,8 @@ const nav = [
       document
         .querySelectorAll<HTMLElement>("[data-meetup-label]")
         .forEach((element) => {
-          element.textContent = `: ${dateLabel(meetupFor(element).date)}`;
+          const meetup = meetupFor(element);
+          if (meetup) element.textContent = `: ${dateLabel(meetup.date)}`;
         });
       const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
       const nav = document.querySelector<HTMLElement>("#site-nav");

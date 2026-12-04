@@ -1925,3 +1925,35 @@ body:has(dialog[open]) {
     margin-bottom: 8px;
   }
 }
+
+[hidden] {
+  display: none !important;
+}
+.list-label {
+  margin: 28px 0 0;
+  padding-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.soon-date {
+  color: var(--muted);
+}
+.meetup-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+.meetup-choice .step-number {
+  margin-bottom: 12px;
+}
+.meetup-choice p {
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  .meetup-choices {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

@@ -58,9 +58,9 @@ test("a Social's shown time follows its start and end", () => {
   expect(
     socialMeetup({ date: "2027-01-16", start: "14:30", end: "17:00" }).time,
   ).toBe("2:30pm to 5pm AWST");
-  expect(
-    socialMeetup({ date: "2027-01-16", time: "Afternoon" }).time,
-  ).toBe("Afternoon");
+  expect(socialMeetup({ date: "2027-01-16", time: "Afternoon" }).time).toBe(
+    "Afternoon",
+  );
 });
 
 test("bad Social entries fail with the entry named", () => {

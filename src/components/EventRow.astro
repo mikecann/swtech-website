@@ -104,7 +104,9 @@ const cancelled = upcoming && !!event.cancelled;
             ? "Coming up"
             : "Sign up"
           : simple
-            ? "Photos"
+            ? photo
+              ? "Photos"
+              : "Details"
             : "Event details →"}
     </span>
     <span class="sr-only" data-meetup-label={upcoming ? "" : undefined}>

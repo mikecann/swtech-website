@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/SiteLayout.astro";
 import EventRow from "../../components/EventRow.astro";
+import SocialSoon from "../../components/SocialSoon.astro";
 import events from "../../data/events.json";
 import {
   nextMeetup,
@@ -76,18 +77,16 @@ const eventDate = dateLabel(nextMeetup.date, true).split(" ");
           All photos →
         </a>
       </div>
-      {events[0] && <EventRow event={events[0]} />}
+      <p class="list-label">Coming up</p>
       <div data-upcoming>
         {upcomingMeetups.map((event, meetupIndex) => (
-          <EventRow
-            event={event}
-            meetupIndex={meetupIndex}
-            upcoming
-          />
+          <EventRow event={event} meetupIndex={meetupIndex} upcoming />
         ))}
       </div>
+      <SocialSoon />
+      <p class="list-label">Past</p>
       <div class="event-archive">
-        {events.slice(1).map((event) => (
+        {events.map((event) => (
           <EventRow event={event} />
         ))}
       </div>

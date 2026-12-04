@@ -14,8 +14,6 @@ export const site = {
   name: "Southwest Tech",
   description:
     "Free, friendly tech meetups in Busselton and the South West. Evening Masterminds and Saturday Socials for anyone into tech.",
-  facebook: "https://www.facebook.com/groups/621066213543780/user/593661030/",
-  group: "https://www.facebook.com/groups/southwestdevs",
   luma: "https://luma.com/SouthwestTech",
   groupEmail: "southwesttech.au@gmail.com",
   email: import.meta.env?.PUBLIC_CONTACT_EMAIL || "mike.cann@gmail.com",
@@ -26,8 +24,13 @@ export const site = {
   city: "Busselton",
 };
 
-export const { upcomingMeetupsFor, nextMeetupFor, cancelledNotice, calendar } =
-  makeSchedule(socialsJson as Social[], cancelledDates);
+export const {
+  upcomingMeetupsFor,
+  nextMeetupFor,
+  nextOfSeries,
+  cancelledNotice,
+  calendar,
+} = makeSchedule(socialsJson as Social[], cancelledDates);
 
 export const nextMeetup = nextMeetupFor();
 export const upcomingMeetups = upcomingMeetupsFor();
