@@ -58,12 +58,24 @@ const glance: [string, Cell, Cell][] = [
     "Just yourself",
   ],
   ["Hosted by", "Mike and Keith", "Keiran"],
-  ["To come", "Contact Mike first", "RSVP on Luma"],
+  [
+    "To come",
+    "Contact Mike first",
+    "Register on Luma if you can so we know how many tables to book.",
+  ],
 ];
-const questions = [
+const questions: [
+  question: string,
+  answer: string,
+  link?: { text: string; href: string },
+][] = [
   [
     "Do I have to be a programmer?",
     "No. Anyone with an interest in tech is welcome, whatever you do with it.",
+  ],
+  [
+    "I’m not sure if this is for me. What do you talk about?",
+    "It depends on who turns up. In 2026 we talked about building apps, running AI models at home and setting up Linux servers. We also got into home automation with Home Assistant, Wi-Fi, amateur radio, online privacy and security, and making things with ESP32 boards and 3D printers.",
   ],
   [
     "Does it cost anything?",
@@ -76,10 +88,12 @@ const questions = [
   [
     "Where and when?",
     "Masterminds are at Kyst Boardroom in Busselton on the second Tuesday of the month, 5:30 to 8pm AWST. Saturday Socials are at Rocky Ridge in Busselton, usually from 2pm. Every date is on the Events page.",
+    { text: "See events →", href: "/events/" },
   ],
   [
     "How do I join?",
-    "For a Mastermind, contact Mike before your first one. For a Saturday Social, RSVP on Luma.",
+    "For a Mastermind, contact Mike before your first one. For a Saturday Social, you can just turn up. If you can, register on Luma so we know how many tables to book.",
+    { text: "Get in touch →", href: "/join/" },
   ],
   [
     "Can I bring my kids?",
@@ -211,24 +225,16 @@ const questions = [
     <div class="wrap section-pad">
       <h2>Common questions</h2>
       <dl class="faq">
-        {questions.map(([q, a], i) => (
+        {questions.map(([q, a, link], i) => (
           <div>
             <dt class:list={{ squiggle: i === 0 }}>{q}</dt>
             <dd>
               {a}
-              {i === 3 && (
+              {link && (
                 <>
                   {" "}
-                  <a class="accent-link" href="/events/">
-                    See events →
-                  </a>
-                </>
-              )}
-              {i === 4 && (
-                <>
-                  {" "}
-                  <a class="accent-link" href="/join/">
-                    Get in touch →
+                  <a class="accent-link" href={link.href}>
+                    {link.text}
                   </a>
                 </>
               )}

@@ -183,6 +183,21 @@ test("next meetup rolls forward after the current one ends", async ({
   await page.reload();
   await expectScheduleAt(page, "2026-11-10T20:01:00+08:00");
 });
+test("newcomers can find examples and the right links in the FAQ", async ({
+  page,
+}) => {
+  await page.goto("/what-to-expect/");
+  const answers = page.locator(".faq > div");
+  await expect(
+    answers.filter({ hasText: "What do you talk about?" }),
+  ).toContainText("Home Assistant");
+  await expect(
+    answers.filter({ hasText: "Where and when?" }).getByRole("link"),
+  ).toHaveAttribute("href", "/events/");
+  const joining = answers.filter({ hasText: "How do I join?" });
+  await expect(joining).toContainText("you can just turn up");
+  await expect(joining.getByRole("link")).toHaveAttribute("href", "/join/");
+});
 test("Saturday Social shows its next date, or says dates are coming", async ({
   page,
 }) => {

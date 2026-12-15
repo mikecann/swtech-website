@@ -65,13 +65,14 @@ test("failed animation script releases the first-paint guard", async ({
 
 test("reduced motion and no JavaScript leave content visible", async ({
   browser,
+  baseURL,
 }) => {
   for (const options of [
     { reducedMotion: "reduce" as const },
     { javaScriptEnabled: false },
   ]) {
-    const page = await browser.newPage(options);
-    await page.goto("http://localhost:8787/what-to-expect/");
+    const page = await browser.newPage({ baseURL, ...options });
+    await page.goto("/what-to-expect/");
     await expect(page.locator("main h1")).toBeVisible();
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     await page.close();
